@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amir Shakya</title>
+<meta name="description" content="Amir Shakya: full-stack engineer from Nepal, building SaaS products end to end with Laravel, React and Vue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident, a senior engineer's site — big type, lots of air
+   IDEA: "full stack" as a Himalayan mountain cross-section: each rock layer is one layer of the stack
+   PICTURE: full-width mountain whose strata are labelled Front end, Back end, APIs, Data, Infrastructure
+   COLOUR and TYPE: white ground, cobalt #1f4fd8 dominant, ink #0d1530, coral #ff6b4a accent; Space Grotesk + Inter
+   LAYOUT: centred headline over the mountain, then work list, skills as matching strata, projects grid, contact, footer */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b1128);
+  --ink:light-dark(#0d1530,#eef1fb);
+  --mute:light-dark(#56607a,#a3acc6);
+  --line:light-dark(#e3e7f2,#1e2747);
+  --soft:light-dark(#f3f6fd,#121a38);
+  --cobalt:light-dark(#1f4fd8,#4c76ff);
+  --coral:#ff6b4a;
+  --l1:light-dark(#8fb0ff,#3d63d6);--l2:light-dark(#5f8bf5,#2f52bd);--l3:light-dark(#3d6ce6,#2443a3);--l4:light-dark(#2a53c4,#1b3486);--l5:light-dark(#1a3a94,#13266a);
+  --snow:light-dark(#ffffff,#d9e2ff);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,sans-serif}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 18px "Space Grotesk",sans-serif}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--cobalt);color:#fff;display:grid;place-items:center;font-size:15px}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a.on{background:var(--soft);color:var(--cobalt)}
+nav a.cta{background:var(--cobalt);color:#fff}
+nav a.cta:hover{filter:brightness(1.1);color:#fff}
+
+/* hero */
+.hero{padding-bottom:0;text-align:center;background:linear-gradient(var(--soft),var(--bg) 70%)}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.status i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+h1{font-size:clamp(40px,7vw,80px);line-height:1.02;letter-spacing:-.02em;margin:18px auto 16px;max-width:14ch;text-wrap:balance}
+h1 span{color:var(--cobalt)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:56ch;margin:0 auto 26px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,44px)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 16px Inter,sans-serif;text-decoration:none;padding:12px 22px;min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.btn:hover{border-color:var(--cobalt)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.mtn{display:block;width:100%;height:clamp(260px,34vw,440px);margin:0 auto}
+.mtn text{font:700 19px "Space Grotesk",sans-serif;fill:#fff;letter-spacing:.01em}
+.mtn .sub{font:500 13px Inter,sans-serif;fill:rgba(255,255,255,.82)}
+.layer{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.layer:nth-of-type(2){animation-delay:.08s}.layer:nth-of-type(3){animation-delay:.16s}.layer:nth-of-type(4){animation-delay:.24s}.layer:nth-of-type(5){animation-delay:.32s}.layer:nth-of-type(6){animation-delay:.4s}
+@keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+
+/* stats strip */
+.stats{background:var(--l5);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:26px max(5vw,16px)}
+.stat b{display:block;font:700 clamp(26px,3.2vw,38px)/1.1 "Space Grotesk",sans-serif}
+.stat span{font-size:14px;opacity:.85}
+
+h2{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+.intro{color:var(--mute);max-width:60ch;margin:0 0 40px}
+
+/* work */
+.jobs{display:grid;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+.job .when{font-weight:600;color:var(--mute);font-size:15px;white-space:nowrap}
+.job h3{font-size:22px;margin:0;line-height:1.2}
+.job .org{color:var(--cobalt);font-weight:600;margin:2px 0 8px}
+.job p{margin:0;color:var(--mute);max-width:70ch}
+.now{display:inline-block;font:600 12px Inter,sans-serif;background:var(--coral);color:#fff;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:4px}
+
+/* skills strata */
+.alt{background:var(--soft)}
+.strata{display:grid;border-radius:18px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(13,21,48,.5)}
+.stratum{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:center;padding:20px 26px;color:#fff}
+.stratum h3{margin:0;font-size:19px}
+.stratum h3 small{display:block;font:500 13px Inter,sans-serif;opacity:.8}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22)}
+.edu{margin-top:22px;color:var(--mute)}
+.edu b{color:var(--ink)}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+.proj{border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;background:var(--bg);transition:transform .2s,box-shadow .2s,border-color .2s}
+.proj:hover{transform:translateY(-3px);border-color:var(--cobalt);box-shadow:0 18px 36px -24px rgba(31,79,216,.6)}
+.proj .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--cobalt)}
+.ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.where{font-size:13px;color:var(--mute);font-weight:600;text-align:right}
+.proj h3{margin:0;font-size:20px;line-height:1.25}
+.proj p{margin:0;color:var(--mute);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--cobalt)}
+
+/* contact */
+.contact{background:var(--cobalt);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.contact .intro{color:rgba(255,255,255,.85)}
+.addr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.ghost{font:600 14px Inter,sans-serif;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.links2{display:flex;gap:16px;margin-top:18px;flex-wrap:wrap}
+.links2 a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.card{background:var(--bg);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+form{display:grid;gap:14px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,textarea{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:140px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--cobalt)}
+.note{font-size:14px;color:var(--mute);margin:0}
+.out{display:none}.out.show{display:block}
+.out pre{white-space:pre-wrap;font:14px/1.6 ui-monospace,monospace;background:var(--soft);padding:14px;border-radius:12px;margin:10px 0}
+.out .ghost{background:var(--soft);color:var(--ink);border-color:var(--line)}
+
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.job,.stratum{grid-template-columns:minmax(0,1fr);gap:8px}.row2{grid-template-columns:minmax(0,1fr)}nav a:not(.cta){padding:10px 10px}.mtn .sub{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.layer{animation:none}.proj{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#top"><span class="mark">AS</span>Amir Shakya</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a class="cta" href="#contact">Hire me</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band hero" id="top">
+  <div class="wrap">
+    <span class="status"><i></i>Open to freelance and remote work</span>
+    <h1>Full-stack, from <span>summit</span> to bedrock.</h1>
+    <p class="lead">I'm Amir Shakya, a full-stack engineer from Nepal with 13 years of experience. I build SaaS products end to end: React and Vue front ends, Laravel APIs, Stripe billing, and the infrastructure underneath.</p>
+    <div class="btns">
+      <a class="btn primary" href="#contact">Start a project</a>
+      <a class="btn" href="https://www.linkedin.com/in/amir-shakya-10/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+    </div>
+  </div>
+  <svg class="mtn" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A mountain whose rock layers are labelled front end, back end, APIs, data and infrastructure">
+    <defs>
+      <clipPath id="m"><path d="M0 420V300L140 212L230 248L380 92L470 158L560 118L700 26L820 148L900 108L1040 196L1120 168L1200 226V420Z"/></clipPath>
+    </defs>
+    <circle cx="960" cy="70" r="40" fill="var(--coral)" opacity=".9"/>
+    <g clip-path="url(#m)">
+      <g class="layer"><rect y="0" width="1200" height="150" fill="var(--snow)"/><path d="M0 150 Q300 132 600 150 T1200 150V0H0Z" fill="var(--snow)"/></g>
+      <g class="layer"><path d="M0 146 Q300 132 600 148 T1200 144V206H0Z" fill="var(--l1)"/><text x="600" y="186" text-anchor="middle">Front end <tspan class="sub" dx="8">React · Vue</tspan></text></g>
+      <g class="layer"><path d="M0 204 Q300 192 600 206 T1200 202V260H0Z" fill="var(--l2)"/><text x="600" y="240" text-anchor="middle">Back end <tspan class="sub" dx="8">Laravel · Node.js · Go</tspan></text></g>
+      <g class="layer"><path d="M0 258 Q300 246 600 260 T1200 256V314H0Z" fill="var(--l3)"/><text x="600" y="294" text-anchor="middle">APIs <tspan class="sub" dx="8">REST · GraphQL · Stripe</tspan></text></g>
+      <g class="layer"><path d="M0 312 Q300 300 600 314 T1200 310V368H0Z" fill="var(--l4)"/><text x="600" y="348" text-anchor="middle">Data <tspan class="sub" dx="8">MySQL · PostgreSQL · Redis</tspan></text></g>
+      <g class="layer"><path d="M0 366 Q300 354 600 368 T1200 364V420H0Z" fill="var(--l5)"/><text x="600" y="400" text-anchor="middle">Infrastructure <tspan class="sub" dx="8">Docker · Kubernetes · CI/CD</tspan></text></g>
+    </g>
+  </svg>
+</section>
+
+<section class="stats" aria-label="Highlights">
+  <div class="wrap">
+    <div class="stat"><b>13 yrs</b><span>building for the web, since 2013</span></div>
+    <div class="stat"><b>1M+</b><span>API requests a day on a system I designed</span></div>
+    <div class="stat"><b>20%</b><span>less downtime after a move to microservices</span></div>
+    <div class="stat"><b>5</b><span>companies, from Nepal to Germany</span></div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Where I've worked</h2>
+    <p class="intro">From senior PHP developer to technical lead, I've worked on both the product side and the infrastructure side.</p>
+    <div class="jobs" id="jobs"></div>
+  </div>
+</section>
+
+<section class="band alt" id="skills">
+  <div class="wrap">
+    <h2>The whole stack, layer by layer</h2>
+    <p class="intro">The tools I use on real projects, from what users see down to what keeps it running.</p>
+    <div class="strata" id="strata"></div>
+    <p class="edu"><b>Education:</b> BE Computer Engineering, Kantipur Engineering College (2007–2012)</p>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Selected projects</h2>
+    <p class="intro">Products I've helped design, build and run.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Have a product to build?</h2>
+      <p class="intro">I take on full SaaS builds, Laravel APIs, Stripe billing, and React or Vue front ends. Remote anywhere, or hybrid in Nepal.</p>
+      <div class="addr"><span id="email">amir.shakya.2025@gmail.com</span><button class="ghost" type="button" id="copyMail">Copy email</button></div>
+      <div class="links2"><a href="https://www.linkedin.com/in/amir-shakya-10/">LinkedIn ↗</a><a href="mailto:amir.shakya.2025@gmail.com">Send an email ↗</a></div>
+    </div>
+    <div class="card">
+      <form id="form" novalidate>
+        <div class="row2">
+          <label>Name<input id="fname" autocomplete="name" required></label>
+          <label>Email<input id="femail" type="email" autocomplete="email" required></label>
+        </div>
+        <label>What are you building?<textarea id="fmsg" required placeholder="Hi Amir, we're building…"></textarea></label>
+        <button class="btn primary" type="submit" style="justify-self:start">Prepare message</button>
+        <p class="note" id="err" role="alert"></p>
+      </form>
+      <div class="out" id="out" aria-live="polite">
+        <strong>Your message is ready.</strong>
+        <p class="note">This page can't send email by itself. Copy the text and send it to the address shown.</p>
+        <pre id="draft"></pre>
+        <button class="ghost" type="button" id="copyDraft">Copy message</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Amir Shakya</span><span>Built in Nepal</span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const jobs=[
+  {role:'J2 Engineer',org:'JoBins',when:'Jan 2025 – Present',now:true,txt:'Laravel and Kubernetes work on software infrastructure, CI/CD, data scraping and agentic AI features.'},
+  {role:'Back End Developer',org:'Lerero',when:'Nov 2024 – Apr 2026',txt:'Backend development for Lerero’s platform.'},
+  {role:'Senior Software Engineer',org:'Swivt',when:'May 2023 – Dec 2023',txt:'Full-stack technical lead, owning system architecture and turning product goals into technical plans. Moved a high-traffic e-commerce platform to Docker microservices (20% less downtime) and built REST APIs serving over 1M requests a day.'},
+  {role:'Software Engineer → Senior Software Engineer',org:'Diagonal Technologies Pvt. Ltd.',when:'Mar 2018 – Nov 2023',txt:'Rebuilt a large live-streaming platform and worked on chat systems, using PHP/Laravel, Node.js, Go, MySQL, MongoDB and Redis.'},
+  {role:'Senior PHP Developer',org:'Proshore',when:'Mar 2013 – Nov 2017',txt:'Laravel e-commerce modules, React/Redux and Vue.js front ends, REST APIs with Express and Redis caching, vehicle-tracking microservices and a multi-tenant SIM management portal.'}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job"><div class="when">${esc(j.when)}</div><div><h3>${esc(j.role)}${j.now?'<span class="now">Now</span>':''}</h3><div class="org">${esc(j.org)}</div><p>${esc(j.txt)}</p></div></article>`).join('');
+
+const strata=[
+  ['Front end','What users touch',['React','Redux','Vue.js','AngularJS','JavaScript','jQuery','HTML','CSS'],'--l1'],
+  ['Back end','Business logic',['Laravel','PHP','Node.js','Express','Go','Yii','CakePHP','Magento'],'--l2'],
+  ['APIs & AI','How things connect',['REST','GraphQL','OpenAPI','Stripe','Agentic AI','Claude','Web scraping'],'--l3'],
+  ['Data','Where it lives',['MySQL','PostgreSQL','MongoDB','Redis','Elasticsearch'],'--l4'],
+  ['Infrastructure','What keeps it up',['Docker','Kubernetes','CI/CD','Nginx','Linux','Git','Jira'],'--l5']
+];
+document.getElementById('strata').innerHTML=strata.map(([h,sub,l,v])=>`<div class="stratum" style="background:var(${v})"><h3>${esc(h)}<small>${esc(sub)}</small></h3><div class="chips">${l.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></div>`).join('');
+
+const icons={
+  play:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 8.5v5l4.5-2.5z"/><path d="M8 21h8"/>',
+  sim:'<path d="M7 2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><rect x="8.5" y="11" width="7" height="7" rx="1"/>',
+  cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 7H6"/>',
+  photo:'<rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+  box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  pin:'<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'
+};
+const projects=[
+  {t:'Streaming platform for artists',w:'Diagonal Technologies',i:'play',d:'Picarto.tv, a live-streaming site for artists with chat, commissions and galleries. Built the REST and GraphQL APIs behind the front end, the admin panel for users and payouts, and a public API secured with PKCE.',tags:['Laravel','GraphQL','REST']},
+  {t:'M2M SIM management',w:'Diagonal Technologies',i:'sim',d:'One platform for managing SIMs across vendors like Vodafone, Telefónica and Telekom: a PHP back end with a React front end, multi-tenant and built to each vendor’s spec.',tags:['PHP','React.js','Multi-tenancy']},
+  {t:'E-commerce microservices',w:'Swivt',i:'cart',d:'Moved a high-traffic store to Docker microservices and tuned PostgreSQL and MongoDB queries: 20% less downtime, 20% faster loads, 15% faster APIs.',tags:['Docker','PostgreSQL','MongoDB']},
+  {t:'Photo management system',w:'Proshore',i:'photo',d:'One place to manage photos, events and customers across many sites. Photos upload automatically over FTP and are indexed in Elasticsearch for the front-end portal.',tags:['Laravel','Elasticsearch','MySQL']},
+  {t:'Order management system',w:'Proshore',i:'box',d:'One dashboard for orders from Amazon, Flipkart, Snapdeal and a custom store. I built the modules and wrote the team’s documentation.',tags:['Yii','PHP','Elasticsearch']},
+  {t:'Vehicle tracking services',w:'Proshore',i:'pin',d:'A multi-language microservice architecture for tracking vehicles, plus REST APIs for mobile apps with Express and Redis caching.',tags:['Node.js','Express','Redis']},
+  {t:'Smipe profile analysis',w:'Since 2015',i:'chart',d:'A profile analysis app with a Node.js back end and an AngularJS front end.',tags:['Node.js','AngularJS']}
+];
+document.getElementById('grid').innerHTML=projects.map(p=>`<article class="proj"><div class="top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[p.i]}</svg></span><span class="where">${esc(p.w)}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
+
+const navLinks=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle('on',!a.classList.contains('cta')&&a.getAttribute('href')==='#'+e.target.id));},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+
+const copy=async(text,btn,label)=>{try{await navigator.clipboard.writeText(text);btn.textContent='Copied!';}catch(e){btn.textContent='Select & copy manually';}setTimeout(()=>btn.textContent=label,1800);};
+document.getElementById('copyMail').addEventListener('click',e=>copy(document.getElementById('email').textContent,e.currentTarget,'Copy email'));
+const form=document.getElementById('form'),err=document.getElementById('err'),out=document.getElementById('out'),draft=document.getElementById('draft');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('fname').value.trim(),m=document.getElementById('femail').value.trim(),t=document.getElementById('fmsg').value.trim();
+  if(!n||!t||!/^\S+@\S+\.\S+$/.test(m)){err.textContent='Please add your name, a valid email and a message.';return;}
+  err.textContent='';
+  draft.textContent=`To: ${document.getElementById('email').textContent}\nFrom: ${n} <${m}>\n\n${t}`;
+  form.style.display='none';out.classList.add('show');
+});
+document.getElementById('copyDraft').addEventListener('click',e=>copy(draft.textContent,e.currentTarget,'Copy message'));
+}
+</script>
+</body>
+</html>
